@@ -182,7 +182,7 @@ func TestSenderMayControlCoFleet(t *testing.T) {
 func TestPresencePayloadStampsSentAtPerSend(t *testing.T) {
 	b := testBridge(t)
 	before := uint64(time.Now().UnixMilli())
-	payload, err := b.presencePayload()
+	payload, err := b.presencePayload(nil)
 	if err != nil {
 		t.Fatalf("presencePayload: %v", err)
 	}

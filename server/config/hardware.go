@@ -1,10 +1,27 @@
 package config
 
 import (
+	"fmt"
 	"os"
 	"regexp"
 	"strings"
 )
+
+// ReadHostPower reads the active-low LED input wired to the attached computer.
+func (h Hardware) ReadHostPower() (bool, error) {
+	value, err := os.ReadFile(h.GPIOPowerLED)
+	if err != nil {
+		return false, err
+	}
+	switch strings.TrimSpace(string(value)) {
+	case "0":
+		return true, nil
+	case "1":
+		return false, nil
+	default:
+		return false, fmt.Errorf("invalid power LED value %q", value)
+	}
+}
 
 type HWVersion int
 
