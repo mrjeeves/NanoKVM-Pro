@@ -522,7 +522,7 @@ func installOverlay(bundleDir string) (int, bool) {
 		// that systemd (or the server) execs, and a lost +x bit is the same as
 		// a missing file.
 		mode := os.FileMode(0o755)
-		if strings.HasSuffix(rel, ".service") {
+		if strings.HasSuffix(rel, ".service") || strings.HasSuffix(rel, ".conf") {
 			mode = 0o644
 		}
 		if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {

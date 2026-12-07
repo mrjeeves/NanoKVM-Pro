@@ -360,6 +360,8 @@ deploy ip:
     mkdir -p "$tmp/overlay/usr/local/bin" "$tmp/overlay/etc/systemd/system"
     cp $O/usr/local/bin/usbdhcp.sh                "$tmp/overlay/usr/local/bin/"
     cp $O/usr/local/bin/usbnet-share.sh           "$tmp/overlay/usr/local/bin/"
+    cp $O/usr/local/bin/prepare-kvm-usb.sh        "$tmp/overlay/usr/local/bin/"
+    install -D -m 0644 "$O/etc/systemd/system/nanokvm.service.d/usb-identity.conf" "$tmp/overlay/etc/systemd/system/nanokvm.service.d/usb-identity.conf"
     cp $O/etc/systemd/system/usbdhcp.service      "$tmp/overlay/etc/systemd/system/"
     cp $O/etc/systemd/system/usbnet-share.service "$tmp/overlay/etc/systemd/system/"
     tar -czf "$tmp/deploy.tar.gz" -C "$tmp" myownmesh NanoKVM-Server myownmesh-prestart.sh myownmesh.service web overlay
@@ -405,6 +407,7 @@ deploy ip:
         cp -f "$d/overlay/usr/local/bin/"*.sh /usr/local/bin/
         chmod +x /usr/local/bin/usbdhcp.sh /usr/local/bin/usbnet-share.sh
         cp -f "$d/overlay/etc/systemd/system/"*.service /etc/systemd/system/
+        install -D -m 0644 "$d/overlay/etc/systemd/system/nanokvm.service.d/usb-identity.conf" /etc/systemd/system/nanokvm.service.d/usb-identity.conf
         mkdir -p /etc/systemd/system/multi-user.target.wants
         for u in usbdhcp.service usbnet-share.service; do
           ln -sf /etc/systemd/system/$u /etc/systemd/system/multi-user.target.wants/$u
