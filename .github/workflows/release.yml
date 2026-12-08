@@ -121,6 +121,8 @@ jobs:
           mkdir -p bundle/overlay/usr/local/bin bundle/overlay/etc/systemd/system
           cp $O/usr/local/bin/usbdhcp.sh          bundle/overlay/usr/local/bin/
           cp $O/usr/local/bin/usbnet-share.sh     bundle/overlay/usr/local/bin/
+          cp $O/usr/local/bin/prepare-kvm-usb.sh  bundle/overlay/usr/local/bin/
+          install -D -m 0644 "$O/etc/systemd/system/nanokvm.service.d/usb-identity.conf" bundle/overlay/etc/systemd/system/nanokvm.service.d/usb-identity.conf
           cp $O/etc/systemd/system/usbdhcp.service      bundle/overlay/etc/systemd/system/
           cp $O/etc/systemd/system/usbnet-share.service bundle/overlay/etc/systemd/system/
           chmod +x bundle/overlay/usr/local/bin/*.sh
